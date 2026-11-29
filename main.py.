@@ -1,0 +1,35 @@
+"""Sebo Encontro dos Rios: Sistema de Controle de Acervo
+
+Executar com: python main.py
+"""
+
+
+import crud
+import dados
+from arquivo import carregar_acervo
+from utils import pausar, titulo_secao
+
+
+def iniciar_dados():
+    """RF01 - Carregar Acervo: Ao iniciar, o sistema lê os livros do arquivo de dados."""
+    livros, proximo_codigo, aviso = carregar_acervo()
+    dados.acervo.extend(livros)
+    dados.isbns_cadastrados.update(livro["isbn"] for livro in livros)
+    dados.controle["proximo_codigo"] = proximo_codigo
+    if aviso:
+        print(f"!! {aviso}!!")
+    else:
+        print(f"Acervo carregado: {len(livros)} livro(s).")
+
+
+def exibir_menu():
+    """RF01 - Menu Principal: Exibir as opções numeradas e voltar ao menu após cada operação, até o usuário escolher sair."""
+    titulo_secao("Sebo Encontro dos Rios")
+    print(" 1 - Cadastrar livro")
+    print(" 2 - Listar acervo")
+    print(" 3 - Buscar livro")
+    print(" 4 - Editar livro")
+    print(" 5 - Registrar venda")
+    print(" 6 - Excluir livro")
+    print(" 7 - Relatórios")
+    print(" 8 - Sair") 
