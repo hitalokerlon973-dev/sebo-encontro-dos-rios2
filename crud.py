@@ -318,7 +318,7 @@ def vender_livro():
     print(f"Preço unitário: R$ {livro['preco']:.2f}")
     print(f"Em estoque: {livro['quantidade']}")
 
-        if livro ["quantidade"] == 0:
+        if livro["quantidade"] == 0:
         print("Erro: livro sem estoque disponível.")
         return
 
