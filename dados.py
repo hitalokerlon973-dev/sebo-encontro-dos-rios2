@@ -18,7 +18,7 @@ estados_conservacao = (
 )
 
 # Carrega os livros salvos no JSON
-from arquivo import carregar_livros
+from arquivo import carregar_livros, carregar_vendas
 
 livros = carregar_livros()
 
@@ -32,3 +32,6 @@ proximo_codigo = max(
     (livro["codigo"] for livro in livros),
     default=0
 ) + 1
+
+# Vendas registradas(salvar em dados/vendas.json)
+vendas =  carregar_vendas()
