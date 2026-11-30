@@ -6,21 +6,13 @@ Executar com: python main.py
 
 import crud
 import dados
-from arquivo import carregar_acervo, carregar_vendas
 from utils import pausar, titulo_secao
 
 
 def iniciar_dados():
     """RF01 - Carregar Acervo: Ao iniciar, o sistema lê os livros do arquivo de dados."""
-    livros, proximo_codigo, aviso = carregar_acervo()
-    dados.acervo.extend(livros)
-    dados.isbns_cadastrados.update(livro["isbn"] for livro in livros)
-    dados.controle["proximo_codigo"] = proximo_codigo
-    dados.vendas.extend(carregar_vendas())
-    if aviso:
-        print(f"!! {aviso}!!")
-    else:
-        print(f"Acervo carregado: {len(livros)} livro(s).")
+   
+    print(f"Acervo carregado: {len(dados.livros)} livro(s).")
 
 
 def exibir_menu():
