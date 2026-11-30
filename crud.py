@@ -282,6 +282,15 @@ def editar_livro():
 
         alteracoes["quantidade"] = quantidade
 
+    if not alteracoes:
+        print("\nNenhuma alteração informada.")
+        return
+
+    if "isbn" in alteracoes:
+        dados.isbns_cadastrados.discard(livro["isbn"])
+        dados.isbns_cadastrados.add(alteracoes["isbn"])
+
+    livro.update(alteracoes)
     salvar_livros(dados.livros)
 
     print("\nLivro atualizado com sucesso!")
@@ -421,7 +430,7 @@ def relatorio_por_genero():
     for livro in dados.livros:
         info = totais.setdefault(livro["genero"], {"titulos": 0, "unidades": 0})
         info["titulos"] += 1
-        info["unidades"] += livros["quantidade"]
+        info["unidades"] += livro["quantidade"]
 
     for genero, info in totais.items():
         print(f"{genero}: {info['titulos']} título(s), {info['unidades']} unidade(s)")
