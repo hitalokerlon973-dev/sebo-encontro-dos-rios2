@@ -15,9 +15,25 @@ def salvar_livros(livros):
 def carregar_livros():
     if not os.path.exists(CAMINHO_ARQUIVO):
         return []
+    try:
+        with open(CAMINHO_ARQUIVO, "r", encoding="utf-8") as arquivo:
+            livros = json.load(arquivo)
 
-    with open(CAMINHO_ARQUIVO, "r", encoding="utf-8") as arquivo:
-        return json.load(arquivo)
+        if not isinstance(livros,list):
+            raise ValueError("conteúdo inesperado")
+
+        return livros
+    except (json.JSONDecodeError, OSError, ValueError):
+        # Guarda uma cópia do arquivo ilegível para não perde os dados
+        # quando o próximo salvamento sobreescrever o original.
+        copia = CAMINHO_ARQUIVO + ".corrompido"
+        try:
+            os.replace(CAMINHO_ARQUIVO, copia)
+        except OSError:
+            copia = "(não foi possível copiar)"
+        print(f"!! Arquivo de livros ilegível. Iniciando com acervo vazio. "
+              f"Cópia guardada em: {copia} !!")
+        return[]
 
 
 def salvar_vendas(vendas):
