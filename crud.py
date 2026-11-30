@@ -1,7 +1,9 @@
 import dados
-from arquivo import salvar_livros
+from arquivo import salvar_livros, salvar_vendas
 
 from utils import (
+    titulo_secao,
+    pausar,
     validar_texto,
     validar_isbn,
     validar_preco,
@@ -74,7 +76,7 @@ def cadastrar_livro():
     estado = dados.estados_conservacao[opcao_estado - 1] 
     
     try:
-        preco = float(input("Digite o preço do livro: R$ "))
+        preco = float(input("Digite o preço do livro: R$ ").replace(",", "."))
 
     except ValueError:
         print("Erro: digite um preço válido.")
@@ -196,23 +198,26 @@ def editar_livro():
     print(f"Título atual: {livro['titulo']}")
     print(f"Autor atual: {livro['autor']}")
 
+    #As alterações só são aplicadas ao livro no final, se  tudo estiver válido.
+    alteracoes = {}
+
     novo_titulo = input("Novo título (Enter para manter): ").strip()
     if novo_titulo:
         if not validar_texto(novo_titulo):
             print("Título inválido.")
             return
-        livro["titulo"] = novo_titulo
+        alteracoes["titulo"] = novo_titulo
 
     novo_autor = input("Novo autor (Enter para manter): ").strip()
     if novo_autor:
         if not validar_texto(novo_autor):
             print("Autor inválido.")
             return
-        livro["autor"] = novo_autor
+        alteracoes["autor"] = novo_autor
 
     novo_isbn = input("Novo ISBN (Enter para manter): ").strip()
 
-    if novo_isbn:
+    if novo_isbn and novo_isbn != livro["isbn"]:
         if not validar_isbn(novo_isbn):
             print("Erro: ISBN deve possuir 13 dígitos.")
             return
@@ -221,9 +226,7 @@ def editar_livro():
             print("Erro: este ISBN já está cadastrado.")
             return
 
-        dados.isbns_cadastrados.remove(livro["isbn"])
-        dados.isbns_cadastrados.add(novo_isbn)
-        livro["isbn"] = novo_isbn
+        alteracoes["isbn"] = novo_isbn
 
     print("\nGêneros disponíveis:")
     for indice, genero in enumerate(dados.GENEROS, start=1):
@@ -235,7 +238,7 @@ def editar_livro():
         if not opcao.isdigit() or not 1 <= int(opcao) <= len(dados.GENEROS):
             print("Gênero inválido.")
             return
-        livro["genero"] = dados.GENEROS[int(opcao) - 1]
+        alteracoes["genero"] = dados.GENEROS[int(opcao) - 1]
 
     print("\nEstados de conservação:")
     for indice, estado in enumerate(dados.estados_conservacao, start=1):
@@ -247,7 +250,7 @@ def editar_livro():
         if not opcao.isdigit() or not 1 <= int(opcao) <= len(dados.estados_conservacao):
             print("Estado inválido.")
             return
-        livro["estado"] = dados.estados_conservacao[int(opcao) - 1]
+        alteracoes["estado"] = dados.estados_conservacao[int(opcao) - 1]
 
     novo_preco = input("Novo preço (Enter para manter): ").strip()
 
@@ -262,7 +265,7 @@ def editar_livro():
             print("O preço deve ser maior que zero.")
             return
 
-        livro["preco"] = preco
+        alteracoes["preco"] = preco
 
     nova_quantidade = input("Nova quantidade (Enter para manter): ").strip()
 
@@ -277,7 +280,7 @@ def editar_livro():
             print("A quantidade não pode ser negativa.")
             return
 
-        livro["quantidade"] = quantidade
+        alteracoes["quantidade"] = quantidade
 
     salvar_livros(dados.livros)
 
@@ -306,7 +309,7 @@ def vender_livro():
     print(f"Preço unitário: R$ {livro['preco']:.2f}")
     print(f"Em estoque: {livro['quantidade']}")
 
-    if livro ["quantidade"} == 0:
+        if livro ["quantidade"] == 0:
         print("Erro: livro sem estoque disponível.")
         return
 
@@ -316,7 +319,7 @@ def vender_livro():
         print("Erro: digite uma quantidade válida.")
         return
     
-    if quantidae <= 0:
+    if quantidade <= 0:
         print("Erro: a quantidade deve ser maior que zero.")
         return
 
@@ -328,9 +331,6 @@ def vender_livro():
     
     livro["quantidade"] -= quantidade
 
-    if not hasattr(dados, "vendas"):
-        dados.vendas = []
-
     dados.vendas.append({
         "codigo": livro["codigo"],
         "titulo": livro["titulo"],
@@ -340,9 +340,10 @@ def vender_livro():
     })
 
     salvar_livros(dados.livros)
+    salvar_vendas(dados.vendas)
     print("\nVenda registrada com sucesso!")
     print(f"Quantidade vendida: {quantidade}")
-    print(f"Total da venda: R$ {total: .2f}")
+    print(f"Total da venda: R$ {total:.2f}")
     print(f"Estoque restante: {livro['quantidade']}")
 
 
@@ -370,9 +371,9 @@ def excluir_livros():
     print(f"ISBN: {livro['isbn']}")
     print(f"Quantidade em estoque: {livro['quantidade']}")
 
-    confimacao = input("\nTem certeza que deseja excluir este livro? (s/n): ").strip().lower()
+    confirmacao = input("\nTem certeza que deseja excluir este livro? (s/n): ").strip().lower()
 
-    if confimacao != "s":
+    if confirmacao != "s":
         print("Exclusão cancelada.")
         return
 
@@ -385,7 +386,7 @@ def excluir_livros():
 
 def relatorio_estoque_baixo():
     """Mostrar os livros com quantidade menor ou igual a 2."""
-    print("\n---RELATÓRIO DE ESTOQUE BAIXO ---")
+    print("\n--- RELATÓRIO DE ESTOQUE BAIXO ---")
 
     baixo_estoque = [
         livro for livro in dados.livros
@@ -401,10 +402,10 @@ def relatorio_estoque_baixo():
         print(f"Código: {livro['codigo']}")
         print(f"Título: {livro['titulo']}")
         print(f"Autor: {livro['autor']}")
-        print(f"Quantidae: {livro['quantidade']}")
+        print(f"Quantidade: {livro['quantidade']}")
 
     print("-------------------------")
-    prin(f"Total de livros com estoque baixo: {len(baixo_estoque)}")
+    print(f"Total de livros com estoque baixo: {len(baixo_estoque)}")
 
 
 def relatorio_por_genero():
@@ -432,7 +433,7 @@ def relatorio_financeiro():
 
 
     if not dados.livros:
-        print("Nenhum livros cadastrado.")
+        print("Nenhum livro cadastrado.")
         return
 
     valor_total = 0
@@ -444,12 +445,40 @@ def relatorio_financeiro():
         total_unidades += livro["quantidade"]
         print(
             f"{livro['titulo']}: {livro['quantidade']} x "
-            f"R$ {livro['preco']: .2f} = R$ {subtotal: .2f}"
+            f"R$ {livro['preco']:.2f} = R$ {subtotal:.2f}"
         )
 
     print("-------------------------")
     print(f"Total de unidades em estoque: {total_unidades}")
-    print(f"Valor total do estoque: R$ {valor_total: .2f}")
+    print(f"Valor total do estoque: R$ {valor_total:.2f}")
+
+
+
+def menu_relatorios():
+    """Submenu de relatórios."""
+    opcoes = {
+        "1": relatorio_estoque_baixo,
+        "2": relatorio_por_genero,
+        "3": relatorio_financeiro,
+
+    }
+
+    while True:
+        titulo_secao("Relatórios")
+        print(" 1 - Estoque baixo")
+        print(" 2 - Livros por gênero")
+        print(" 3 - Financeiro(valor total do estoque)")
+        print(" 0 - Voltar")
+
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "0":
+            return
+        elif opcao in opcoes:
+            opcoes[opcao]()
+            pausar()
+        else: 
+            print(" X Opção inválida! Escolha um número do menu.")
     
     
                                 
