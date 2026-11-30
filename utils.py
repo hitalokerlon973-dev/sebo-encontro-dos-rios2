@@ -16,7 +16,7 @@ def validar_preco(preco):
     """
     Verifica se o preço é maior que zero.
     """
-    return preco > 0
+    return math.isinfinite(preco) and preco > 0
 
 
 def validar_quantidade(quantidade):
