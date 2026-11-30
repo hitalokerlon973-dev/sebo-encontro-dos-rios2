@@ -344,6 +344,46 @@ def vender_livro():
     print(f"Quantidade vendida: {quantidade}")
     print(f"Total da venda: R$ {total: .2f}")
     print(f"Estoque restante: {livro['quantidade']}")
+
+
+
+def excluir_livros():
+    """Remove um livro já cadastrado no sistema."""
+    print("\n--- EXCLUIR LIVRO ---")
+
+    try:
+        codigo = int(input("Digite o código do livro: "))
+    except ValueError:
+        print("Erro: digite um código válido.")
+        return
+
+    livro = next(
+        (livro for livro in dados.livros if livro["codigo"] == codigo),
+        None
+    )
+
+    if livro is None:
+        print("Livro não encontrado.")
+        return
+
+    print(f"\nLivro: {livro['titulo']} ({livro['autor']})")
+    print(f"ISBN: {livro['isbn']}")
+    print(f"Quantidade em estoque: {livro['quantidade']}")
+
+    confimacao = input("\nTem certeza que deseja excluir este livro? (s/n): ").strip().lower()
+
+    if confimacao != "s":
+        print("Exclusão cancelada.")
+        return
+
+    dados.livros.remove(livro)
+    dados.isbns_cadastrados.discard(livro["isbn"])
+    salvar_livros(dados.livros)
+
+    print("\nLivro excluído com sucesso!")
+    
+                                
+                                         
     
                                                          
     
