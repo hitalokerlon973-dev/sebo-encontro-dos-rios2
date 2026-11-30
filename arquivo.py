@@ -37,19 +37,3 @@ def carregar_vendas():
     except (json.JSONDecodeError, OSError):
         return[]
 
-
-def carregar_acervo():
-    """Lê os livros do arquivo e devolve(livros, proximo_codigo, aviso).
-    E se o arquivo estiver corrompido, devolve um acervo vazio e um aviso."""
-
-    try:
-        livros = carregar_livros()
-    except (json.JSONDecodeError, OSError):
-        return[], 1, "Arquivo de dados ilegível: iniciando acervo vazio"
-
-    proximo_codigo = max(
-        (livro["codigo"] for livro in livros),
-        default=0
-    ) + 
-
-    return livros, proximo_codigo, None
