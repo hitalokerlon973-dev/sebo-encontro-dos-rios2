@@ -39,7 +39,7 @@ def carregar_livros():
 def salvar_vendas(vendas):
     os.makedirs("dados", exist_ok=True)
 
-    with open(CAMINHO_VENDAS, "w", encoding="uft-8") as arquivo:
+    with open(CAMINHO_VENDAS, "w", encoding="utf-8") as arquivo:
         json.dump(vendas, arquivo, ensure_ascii=False, indent=4)
 
 
