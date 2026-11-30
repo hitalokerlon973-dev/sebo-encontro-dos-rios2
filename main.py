@@ -51,7 +51,7 @@ def main():
         opcao = input("Escolha uma opção: ").strip()
 
         if opcao in acoes:
-            acoes[opcao}()
+            acoes[opcao]()
             pausar()
         elif opcao == "7":
             crud.menu_relatorios()
@@ -61,7 +61,7 @@ def main():
             print(" X Opção inválida! Escolha um número do menu.")
 
     #RF11 - Sair: Encerrar o programa com uma mensagem de despedida.
-    print("Obrigado por usar o sistema do Sebo Encontro dos Rios, e até logo."
+    print("Obrigado por usar o sistema do Sebo Encontro dos Rios, e até logo.")
 
 if __name__ == "__main__":
     try:
