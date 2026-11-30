@@ -24,3 +24,18 @@ def validar_quantidade(quantidade):
     Verifica se a quantidade não é negativa.
     """
     return quantidade >= 0
+
+def titulo_secao(texto):
+    """
+    Exibe um título de seção destacado.
+    """
+    print("\n" + "=" * 44)
+    print(f" {texto}")
+    print("=" * 44)
+
+
+def pausar():
+    """
+    Aguarda o usuário antes de voltar ao menu.
+    """
+    input("\nPressione Enter para voltar ao menu...")
