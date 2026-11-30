@@ -282,3 +282,70 @@ def editar_livro():
     salvar_livros(dados.livros)
 
     print("\nLivro atualizado com sucesso!")
+
+def vender_livro():
+    """Registra a venda de um livro e atualiza o estoque."""
+    print("\n--- REGISTRAR VENDA ---")
+
+    try:
+        codigo = int(input("Digite o código do livro: "))
+    except ValueError: 
+        print("Erro: digite um código válido.")
+        return
+
+    livro = next(
+        (livro for livro in dados.livros if livro["codigo"] == codigo),
+        None
+    )
+
+    if livro is None:
+        print("Livro não encontrado.")
+        return
+
+    print(f"\nLivro: {livro['titulo']} ({livro['autor']})")
+    print(f"Preço unitário: R$ {livro['preco']:.2f}")
+    print(f"Em estoque: {livro['quantidade']}")
+
+    if livro ["quantidade"} == 0:
+        print("Erro: livro sem estoque disponível.")
+        return
+
+    try:
+        quantidade = int(input("Quantidade a vender: "))
+    except ValueError:
+        print("Erro: digite uma quantidade válida.")
+        return
+    
+    if quantidae <= 0:
+        print("Erro: a quantidade deve ser maior que zero.")
+        return
+
+    if quantidade > livro["quantidade"]:
+        print(f"Erro: estoque insuficiente (disponível: {livro['quantidade']}).")
+        return
+
+    total = round(quantidade * livro["preco"], 2)
+    
+    livro["quantidade"] -= quantidade
+
+    if not hasattr(dados, "vendas"):
+        dados.vendas = []
+
+    dados.vendas.append({
+        "codigo": livro["codigo"],
+        "titulo": livro["titulo"],
+        "quantidade": quantidade,
+        "valor_unitario": livro["preco"],
+        "total": total
+    })
+
+    salvar_livros(dados.livros)
+    print("\nVenda registrada com sucesso!")
+    print(f"Quantidade vendida: {quantidade}")
+    print(f"Total da venda: R$ {total: .2f}")
+    print(f"Estoque restante: {livro['quantidade']}")
+    
+                                                         
+    
+    
+   
