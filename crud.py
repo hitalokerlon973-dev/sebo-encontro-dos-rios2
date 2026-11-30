@@ -381,6 +381,76 @@ def excluir_livros():
     salvar_livros(dados.livros)
 
     print("\nLivro excluído com sucesso!")
+
+
+def relatorio_estoque_baixo():
+    """Mostrar os livros com quantidade menor ou igual a 2."""
+    print("\n---RELATÓRIO DE ESTOQUE BAIXO ---")
+
+    baixo_estoque = [
+        livro for livro in dados.livros
+        if livro["quantidade"] <= 2
+    ]
+
+    if not baixo_estoque:
+        print("Nenhum livro com estoque baixo.")
+        return
+
+    for livro in baixo_estoque:
+        print("-------------------------")
+        print(f"Código: {livro['codigo']}")
+        print(f"Título: {livro['titulo']}")
+        print(f"Autor: {livro['autor']}")
+        print(f"Quantidae: {livro['quantidade']}")
+
+    print("-------------------------")
+    prin(f"Total de livros com estoque baixo: {len(baixo_estoque)}")
+
+
+def relatorio_por_genero():
+    """Mostrar quantidade de livros cadastrados em cada gênero."""
+    print("\n--- RELATÓRIO POR GÊNERO ---")
+
+    if not dados.livros:
+        print("Nenhum livro cadastrado.")
+        return
+
+    totais = {genero: {"titulos": 0, "unidades": 0} for genero in dados.GENEROS}
+
+    for livro in dados.livros:
+        info = totais.setdefault(livro["genero"], {"titulos": 0, "unidades": 0})
+        info["titulos"] += 1
+        info["unidades"] += livros["quantidade"]
+
+    for genero, info in totais.items():
+        print(f"{genero}: {info['titulos']} título(s), {info['unidades']} unidade(s)")
+
+
+def relatorio_financeiro():
+    """Calcular o valor total do estoque(preço x quantidade de cada livro)."""
+    print("\n--- RELATÓRIO FINANCEIRO ---")
+
+
+    if not dados.livros:
+        print("Nenhum livros cadastrado.")
+        return
+
+    valor_total = 0
+    total_unidades = 0
+
+    for livro in dados.livros:
+        subtotal = livro["preco"] * livro["quantidade"]
+        valor_total += subtotal
+        total_unidades += livro["quantidade"]
+        print(
+            f"{livro['titulo']}: {livro['quantidade']} x "
+            f"R$ {livro['preco']: .2f} = R$ {subtotal: .2f}"
+        )
+
+    print("-------------------------")
+    print(f"Total de unidades em estoque: {total_unidades}")
+    print(f"Valor total do estoque: R$ {valor_total: .2f}")
+    
     
                                 
                                          
