@@ -55,6 +55,8 @@ Execute de dentro da pasta do projeto. A pasta 'dados/' com os arquivos 'livros.
 ```
 
 ##Exemplos de Uso
+
+
 <img width="849" height="870" alt="image" src="https://github.com/user-attachments/assets/b21efa1c-b1f8-4c11-acca-ede27a189af5" />
 <img width="736" height="742" alt="image" src="https://github.com/user-attachments/assets/44f7b6ac-9d4b-45a6-96cb-47002c103b52" />
 <img width="633" height="596" alt="image" src="https://github.com/user-attachments/assets/72e5022f-38d7-400e-9fec-70b82895d704" />
