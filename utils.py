@@ -1,3 +1,7 @@
+import math
+
+
+
 def validar_texto(texto):
     """
     Verifica se um texto foi preenchido corretamente.
@@ -16,7 +20,7 @@ def validar_preco(preco):
     """
     Verifica se o preço é maior que zero.
     """
-    return math.isinfinite(preco) and preco > 0
+    return math.isfinite(preco) and preco > 0
 
 
 def validar_quantidade(quantidade):
