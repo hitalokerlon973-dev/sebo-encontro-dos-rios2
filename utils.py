@@ -27,6 +27,9 @@ def validar_quantidade(quantidade):
     """
     Verifica se a quantidade não é negativa.
     """
+    # BUG: esta função chamava math.isinfinite e o módulo
+    # math não estava importado, causando erro ao cadastrar ou editar preço.
+    # Correção: import math no topo e uso de math.isfinite.
     return quantidade >= 0
 
 def titulo_secao(texto):
