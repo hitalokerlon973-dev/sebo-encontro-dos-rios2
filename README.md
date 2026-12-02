@@ -61,35 +61,64 @@ Execute de dentro da pasta do projeto. A pasta 'dados/' com os arquivos 'livros.
 ##Exemplos de Uso
 
 **Cadastrar um livro**
+
 <img width="849" height="870" alt="image" src="https://github.com/user-attachments/assets/b21efa1c-b1f8-4c11-acca-ede27a189af5" />
 
+
+
 **Listar os Livros**
+
 <img width="736" height="742" alt="image" src="https://github.com/user-attachments/assets/44f7b6ac-9d4b-45a6-96cb-47002c103b52" />
 
+
+
 **Buscar Livros**
+
 <img width="633" height="596" alt="image" src="https://github.com/user-attachments/assets/72e5022f-38d7-400e-9fec-70b82895d704" />
+
+
 
 **Editar Livros**
 
 <img width="645" height="852" alt="image" src="https://github.com/user-attachments/assets/a3dfc692-0194-4925-abbc-f0808272f567" />
 
+
+
 **Registrar Venda**
+
 <img width="653" height="619" alt="image" src="https://github.com/user-attachments/assets/6a0f4689-8fcf-4f35-9ba9-38d81ef37278" />
 
+
+
 **Excluir Livros**
+
 <img width="783" height="565" alt="image" src="https://github.com/user-attachments/assets/3d7681d8-7bc5-419d-8498-d026b1ad41f9" />
 
+
+
 **Submenu de Relatórios e Relatório de Estoque Baixo**
+
 <img width="670" height="717" alt="image" src="https://github.com/user-attachments/assets/5c9ed163-ccf2-43b3-a2e9-a588c537a3fa" />
 
+
+
 **Relatório por Gênero**
+
 <img width="490" height="433" alt="image" src="https://github.com/user-attachments/assets/1b5e65e3-823c-4c94-97e0-5d770ed0ab0d" />
 
+
+
 **Relatório Financeiro**
+
 <img width="619" height="401" alt="image" src="https://github.com/user-attachments/assets/594b4972-df69-448b-9ceb-485cd7c352d5" />
 
+
+
 **Saída do Sistema**
+
 <img width="700" height="339" alt="image" src="https://github.com/user-attachments/assets/54fcb043-e6db-4964-96c1-03f84b003489" />
+
+
 
 
 
