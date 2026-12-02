@@ -318,6 +318,9 @@ def vender_livro():
     print(f"Preço unitário: R$ {livro['preco']:.2f}")
     print(f"Em estoque: {livro['quantidade']}")
 
+    # BUG: este "if" estava com indentação a mais, o que gerava
+    # IndentationError e impedia o programa inteiro de abrir.
+    # Correção: alinhado o nível com o resto da função.
     if livro["quantidade"] == 0:
         print("Erro: livro sem estoque disponível.")
         return
